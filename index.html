@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Tình - Chúc mừng Ngày Phụ Nữ Việt Nam</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffeef8, #f8e8ff, #fff0f5, #f0e6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+        
+        .letter-container {
+            max-width: 600px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" patternUnits="userSpaceOnUse" width="20" height="20"><text x="10" y="15" text-anchor="middle" font-size="12" fill="%23ff85a2" opacity="0.1">❤️</text></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>');
+            pointer-events: none;
+        }
+        
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .letter-title {
+            font-size: 2.5em;
+            color: #d63384;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .letter-date {
+            color: #666;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+        
+        .letter-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .lyrics {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+            margin: 20px 0;
+        }
+        
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #d63384;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #ff85a2;
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            color: #ff85a2;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .heart-decoration.top-left {
+            top: 20px;
+            left: 20px;
+        }
+        
+        .heart-decoration.top-right {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .heart-decoration.bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+        
+        .heart-decoration.bottom-right {
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="letter-container">
+        <div class="heart-decoration top-left">💕</div>
+        <div class="heart-decoration top-right">💖</div>
+        <div class="heart-decoration bottom-left">💗</div>
+        <div class="heart-decoration bottom-right">💝</div>
+        
+        <div class="letter-header">
+            <h1 class="letter-title">💌 Thư Tình 💌</h1>
+            <p class="letter-date">Chúc mừng Ngày Phụ Nữ Việt Nam 20/10</p>
+        </div>
+        
+        <div class="letter-content">
+            <div class="lyrics" id="typingText">
+                <span id="typedText"></span><span class="typing-cursor"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fullText = `Gửi em,...❤️ Anh viết những dòng này không phải vì nhất thời rung động, mà vì anh đã nghĩ đến em rất nhiều. Mỗi lần nhìn thấy em cười, trái tim anh lại lặng đi một nhịp. Anh không biết từ khi nào...🥰 nhưng em đã trở thành một phần đặc biệt trong anh. Không ồn ào, không rực rỡ ✨, chỉ là sự hiện diện của em làm mọi thứ trở nên dễ chịu hơn. Anh không hứa sẽ mang cả thế giới cho em, nhưng anh có thể trao em cả trái tim này ❤️‍🔥. Chỉ cần em muốn, anh luôn sẵn sàng ở đây, lặng lẽ quan tâm và chờ em quay lại nhìn anh. Em có thể không hoàn hảo, nhưng trong mắt anh, em là duy nhất 💯. Không cần quá nhiều lý do, chỉ đơn giản là... anh thích em ☺️. Thích ánh mắt ấy, nụ cười ấy, cách em bước qua đời anh nhẹ nhàng. Nếu em cũng có chút gì đó giống anh... Thì cho anh một cơ hội, được ở bên cạnh em. Thật lòng. Chỉ mình em. Anh yêu em ❤️`;
+
+        let index = 0;
+        const typedTextElement = document.getElementById('typedText');
+        
+        function typeWriter() {
+            if (index < fullText.length) {
+                typedTextElement.textContent += fullText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50); // Tốc độ gõ
+            }
+        }
+        
+        // Tạo hiệu ứng trái tim bay
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            document.getElementById('floatingHearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+        
+        // Tạo trái tim bay định kỳ
+        setInterval(createFloatingHeart, 2000);
+        
+        // Bắt đầu hiệu ứng typing khi trang load
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 1000);
+        });
+        
+        // Tạo một vài trái tim bay ngay khi load
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, i * 500);
+        }
+    </script>
+</body>
+</html>
